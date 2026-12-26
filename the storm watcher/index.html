@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Storm Watcher - Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⛅</span>
+        <div>
+          <h1>The Storm Watcher</h1>
+          <p class="subtitle">Weather Forecast App</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Temperature Unit Toggle -->
+        <div class="unit-toggle">
+          <button id="celsiusBtn" class="unit-btn active">°C</button>
+          <button id="fahrenheitBtn" class="unit-btn">°F</button>
+        </div>
+
+        <!-- Button to open API Key panel -->
+        <button id="settingsBtn" class="settings-btn" type="button">API Key</button>
+      </div>
+    </header>
+
+    <!-- Collapsible API Key Box -->
+    <div id="settingsPanel" class="card settings-panel hidden">
+      <p class="settings-text">
+        Add your free <strong>OpenWeatherMap API key</strong> to fetch data directly from OpenWeatherMap.
+        If left empty, the app uses free keyless weather data from Open-Meteo.
+      </p>
+      <div class="settings-row">
+        <input type="password" id="apiKeyInput" placeholder="Paste your OpenWeatherMap API key here">
+        <button id="saveKeyBtn" class="btn-primary" type="button">Save</button>
+        <button id="clearKeyBtn" class="btn-secondary" type="button">Clear</button>
+      </div>
+      <p id="settingsStatus" class="settings-status"></p>
+    </div>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+      <form id="searchForm" class="search-box">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city (e.g. Mumbai, London, Tokyo)..."
+          autocomplete="off"
+        >
+        <button type="submit" class="btn-primary">Search</button>
+        <button type="button" id="locationBtn" class="btn-icon" title="Use my location">📍</button>
+      </form>
+
+      <!-- Quick city buttons -->
+      <div class="quick-cities">
+        <button type="button" class="city-chip" data-city="Mumbai">Mumbai</button>
+        <button type="button" class="city-chip" data-city="London">London</button>
+        <button type="button" class="city-chip" data-city="Tokyo">Tokyo</button>
+        <button type="button" class="city-chip" data-city="New York">New York</button>
+        <button type="button" class="city-chip" data-city="Paris">Paris</button>
+      </div>
+    </section>
+
+    <!-- Error / Loading Messages -->
+    <p id="errorMsg" class="error-msg hidden"></p>
+    <p id="loadingMsg" class="loading-msg hidden">Loading weather data...</p>
+
+    <!-- Main Weather Card -->
+    <main id="weatherContent" class="hidden">
+      <section class="card current-weather">
+        <div class="current-top">
+          <div class="location-info">
+            <h2 id="cityName">City</h2>
+            <p id="dateTime" class="date-text"></p>
+            <p id="conditionText" class="condition-badge"></p>
+          </div>
+
+          <div class="temp-box">
+            <div id="weatherIcon" class="weather-icon"></div>
+            <div>
+              <p id="currentTemp" class="big-temp">--°</p>
+              <p id="feelsLike" class="feels-like">Feels like --°</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather Details -->
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-label">High / Low</span>
+            <span id="highLow" class="detail-value">-- / --</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Humidity</span>
+            <span id="humidity" class="detail-value">--%</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Wind Speed</span>
+            <span id="windSpeed" class="detail-value">--</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Pressure</span>
+            <span id="pressure" class="detail-value">-- hPa</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Day Forecast -->
+      <section class="forecast-section">
+        <h3 class="section-title">5-Day Forecast</h3>
+        <div id="forecastContainer" class="forecast-grid"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p id="sourceInfo">Weather data source: Open-Meteo</p>
+      <p>Built with HTML, CSS &amp; JavaScript</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
